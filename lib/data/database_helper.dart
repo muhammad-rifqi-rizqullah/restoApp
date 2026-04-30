@@ -66,7 +66,7 @@ class DatabaseHelper {
             description: row['description'] as String,
             pictureId: row['pictureId'] as String,
             city: row['city'] as String,
-            rating: row['rating'] as double,
+            rating: (row['rating'] as num).toDouble(),
           ),
         )
         .toList();

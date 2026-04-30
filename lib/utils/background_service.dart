@@ -8,10 +8,11 @@ class BackgroundService {
   static const int alarmId = 1;
   static const String isolateName = 'restaurantAlarmIsolate';
   static SendPort? uiSendPort;
+  static ReceivePort? _port;
 
   static Future<void> initialize() async {
-    final port = ReceivePort();
-    IsolateNameServer.registerPortWithName(port.sendPort, isolateName);
+    _port = ReceivePort();
+    IsolateNameServer.registerPortWithName(_port!.sendPort, isolateName);
   }
 }
 

@@ -31,7 +31,10 @@ class ApiService {
   }
 
   Future<List<Restaurant>> searchRestaurants(String query) async {
-    final response = await http.get(Uri.parse('$_baseUrl/search?q=$query'));
+    final uri = Uri.parse('$_baseUrl/search').replace(
+      queryParameters: {'q': query},
+    );
+    final response = await http.get(uri);
     if (response.statusCode == 200) {
       final data = json.decode(response.body) as Map<String, dynamic>;
       final list = data['restaurants'] as List;
